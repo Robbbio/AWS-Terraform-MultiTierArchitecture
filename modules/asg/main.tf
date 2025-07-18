@@ -43,7 +43,7 @@ resource "aws_autoscaling_group" "asg" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "alarm-scale-out" {
-  alarm_name = "${var.project_name}-scaleout"
+  alarm_name = "${var.asg_name}-scaleout"
   alarm_description = "Scale out when CPU Util >= ${var.scale_out_threshold}%"
   comparison_operator = "GreaterThanOrEqualToThreshold"
   metric_name = "CPUUtilization"
@@ -53,10 +53,13 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-out" {
   period = 60
   evaluation_periods = 1
   alarm_actions = [aws_autoscaling_policy.policy-scale-out.arn]
+  dimensions = {
+    AutoScalingGroupName = aws_autoscaling_group.asg.name
+  }
 }
 
 resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
-  alarm_name = "${var.project_name}-scalein"
+  alarm_name = "${var.asg_name}-scalein"
   alarm_description = "Scale in when CPU Util <= ${var.scale_in_threshold}%"
   comparison_operator = "LessThanOrEqualToThreshold"
   metric_name = "CPUUtilization"
@@ -66,6 +69,9 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
   period = 60
   evaluation_periods = 1
   alarm_actions = [aws_autoscaling_policy.policy-scale-in.arn]
+  dimensions = {
+    AutoScalingGroupName = aws_autoscaling_group.asg.name
+  }
 }
 
 resource "aws_autoscaling_policy" "policy-scale-out" {
