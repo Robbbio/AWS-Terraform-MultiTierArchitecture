@@ -82,7 +82,7 @@ resource "aws_autoscaling_policy" "policy-scale-out" {
 }
 
 resource "aws_autoscaling_policy" "policy-scale-in" {
-  name = "${var.project_name}-asgpol-out"
+  name = "${var.project_name}-asgpol-in"
   scaling_adjustment = -1
   adjustment_type = "ChangeInCapacity"
   autoscaling_group_name = aws_autoscaling_group.asg.id
