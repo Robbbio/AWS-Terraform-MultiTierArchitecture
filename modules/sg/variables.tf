@@ -9,3 +9,6 @@ variable "engineer"{
 variable "project_code"{
   type = string    
 }
+
+variable "vpc" {}
+variable "vpc_cidr" {}

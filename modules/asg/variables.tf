@@ -8,7 +8,9 @@ variable "instance_type-asg" {
 variable "project_name"{
   type = string    
 }
-
+variable "asg_name"{
+  type = string    
+}
 variable "engineer"{
   type = string    
 }
@@ -51,4 +53,8 @@ variable "scale_out_threshold" {
 
 variable "scale_in_threshold" {
   type = number
+}
+
+variable "keypair" {
+  type = string
 }

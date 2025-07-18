@@ -1,42 +1,18 @@
-resource "aws_security_group" "sg-asg" {
-  description = "Allow SSH from Bastion Host"
-  vpc_id = module.vpc.vpc.id
-  
-  ingress = {
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
-    security_groups = [aws_security_group.sg-bastion.id]
-  }
-  egress = {
-    from_port = 80
-    to_port = 80
-    protocol = "-1"
-    cidr_block = "0.0.0.0/0"
-  }
-
-  tags = {
-    Name = "${var.project_name}-sg-asg"
-    Engineer = var.engineer
-    ProjectCode = var.project_code
-  }
-}
-
 resource "aws_security_group" "sg-bastion" {
   description = "Allow SSH from any IP"
-  vpc_id = module.vpc.vpc.id
+  vpc_id = var.vpc
 
-  ingress = {
+  ingress {
     from_port = 22
     to_port = 22
     protocol = "tcp"
-    cidr_block = "0.0.0.0/0"
+    cidr_blocks = ["0.0.0.0/0"]
   }
-  egress = {
+  egress {
     from_port = 0
     to_port = 0
     protocol = "-1"
-    cidr_block = "0.0.0.0/0"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   tags = {
@@ -47,20 +23,20 @@ resource "aws_security_group" "sg-bastion" {
 }
 
 resource "aws_security_group" "sg-frontend_alb" {
-    vpc_id = module.vpc.vpc.id
+    vpc_id = var.vpc
 
-    ingress = {
-        from_port = 80
-        to_port = 80
-        protocol = "tcp"
-        cidr_block = "0.0.0.0/0"
+    ingress {
+      from_port = 80
+      to_port = 80
+      protocol = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
     }
 
-    egress = {
+    egress {
     from_port = 0
     to_port = 0
     protocol = "-1"
-    cidr_block = "0.0.0.0/0"
+    cidr_blocks = ["0.0.0.0/0"]
   } 
 
   tags = {
@@ -71,24 +47,87 @@ resource "aws_security_group" "sg-frontend_alb" {
 }
 
 resource "aws_security_group" "sg-backend_alb" {
-    vpc_id = module.vpc.vpc.id
+    vpc_id = var.vpc
 
-    ingress = {
-        from_port = 80
-        to_port = 80
-        protocol = "tcp"
-        cidr_block = module.vpc.vpc_cidr
+    ingress {
+      from_port = 80
+      to_port = 80
+      protocol = "tcp"
+      security_groups = [aws_security_group.sg-public.id]
     }
 
-    egress = {
+    egress {
     from_port = 0
     to_port = 0
     protocol = "-1"
-    cidr_block = "0.0.0.0/0"
+    cidr_blocks = ["0.0.0.0/0"]
   } 
 
   tags = {
     Name = "${var.project_name}-sg-backend_alb"
+    Engineer = var.engineer
+    ProjectCode = var.project_code
+  }
+}
+
+resource "aws_security_group" "sg-public" {
+  vpc_id = var.vpc
+
+    ingress {
+      from_port = 22
+      to_port = 22
+      protocol = "tcp"
+      security_groups = [aws_security_group.sg-bastion.id]
+    }
+
+    ingress {
+      from_port = 80
+      to_port = 80
+      protocol = "tcp"
+      security_groups = [aws_security_group.sg-frontend_alb.id]
+    }
+
+    egress {
+    from_port = 0
+    to_port = 0
+    protocol = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  } 
+
+  tags = {
+    Name = "${var.project_name}-sg-public"
+    Engineer = var.engineer
+    ProjectCode = var.project_code
+  }
+}
+
+resource "aws_security_group" "sg-private" {
+  vpc_id = var.vpc
+
+    ingress {
+      from_port = 22
+      to_port = 22
+      protocol = "tcp"
+      security_groups = [aws_security_group.sg-bastion.id]
+    }
+
+    ingress {
+      from_port = 80
+      to_port = 80
+      protocol = "tcp"
+      security_groups = [aws_security_group.sg-backend_alb.id]
+
+    }
+
+    egress {
+    from_port = 0
+    to_port = 0
+    protocol = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  } 
+
+  tags = {
+    Name = "${var.project_name}-sg-private"
     Engineer = var.engineer
     ProjectCode = var.project_code
   }

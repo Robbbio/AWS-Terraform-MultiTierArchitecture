@@ -2,20 +2,19 @@ variable "region" {
   type = string
 }
 
-variable "access_key" {
-  type = string
-}
-
-variable "secret_key" {
-  type = string
-}
-
 variable "vpc_cidr" {
   type = string  
 }
 
 variable "public_subnet_cidrs" {
   type = list(string)
+}
+variable "project_frontend_name" {
+  type = string
+}
+
+variable "project_backend_name" {
+  type = string
 }
 
 variable "private_subnet_cidrs" {

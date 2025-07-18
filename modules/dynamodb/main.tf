@@ -1,15 +1,16 @@
 resource "aws_dynamodb_table" "dynamodb" {
-  name = "Terraform Statelock"
+  name = "Alcaide-Terraform-Statelock"
   billing_mode = "PAY_PER_REQUEST"
-  hash_key = "Lock"
+  hash_key = "LockID"
 
   attribute {
-    name = "Lock"
+    name = "LockID"
     type = "S"
   }
   tags = {
-    Name        = "${var.project_name}-s3bucket"
+    Name        = "${var.project_name}-dynamodb"
     Engineer    = var.engineer
     ProjectCode = var.project_code
   }
 }
+

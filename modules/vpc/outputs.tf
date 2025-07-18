@@ -3,7 +3,7 @@ output "vpc" {
 }
 
 output "nat_gateway_id" {
-  value = aws_nat_gateway.nat.id
+  value = aws_nat_gateway.natgw.id
 }
 
 output "public_subnet_ids" {

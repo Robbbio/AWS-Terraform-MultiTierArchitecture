@@ -6,13 +6,11 @@ variable "instance_type-bastion" {
   type = string
 }
 
-variable "public_subnet_ids" {
-  type = list(string)
-}
+variable "public_subnet_ids" {}
 
-variable "private_subnet_ids" {
-  type = list(string)
-}
+variable "private_subnet_ids" {}
+
+variable "sg_bastion" {}
 
 variable "project_name"{
   type = string    
@@ -30,7 +28,4 @@ variable "keypair" {
   type = string
 }
 
-# variable "my_ip" {
-#   type = string
-# }
 

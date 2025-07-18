@@ -8,3 +8,12 @@ module "vpc" {
   private_subnet_cidrs = var.private_subnet_cidrs
   availability_zones = var.availability_zones
 }
+
+module "sg" {
+  source = "./modules/sg"
+  project_name = var.project_name
+  engineer = var.engineer
+  project_code =  var.project_code
+  vpc = module.vpc.vpc
+  vpc_cidr = module.vpc.vpc_cidr
+}

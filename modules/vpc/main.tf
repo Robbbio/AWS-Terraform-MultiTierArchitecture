@@ -29,7 +29,7 @@ resource "aws_subnet" "privatesubnet" {
   count = length(var.private_subnet_cidrs)
   vpc_id = aws_vpc.vpc.id
   cidr_block = var.private_subnet_cidrs[count.index]
-  availability_zone = var.availability_zones[count.index]
+  availability_zone = var.availability_zones[count.index % length(var.availability_zones)]
 
   tags = {
     Name        = "${var.project_name}-privatesubnet${count.index+1}"
@@ -68,6 +68,11 @@ resource "aws_route_table" "public-rt" {
 # Private Route Table
 resource "aws_route_table" "private-rt" {
   vpc_id = aws_vpc.vpc.id
+  
+  route {
+    cidr_block = "0.0.0.0/0"
+    nat_gateway_id = aws_nat_gateway.natgw.id
+  }
 
   tags = {
     Name        = "${var.project_name}-private-rt"
@@ -102,7 +107,7 @@ resource "aws_eip" "nat-eip" {
 
 # NAT Gateway
 resource "aws_nat_gateway" "natgw" {
-  allocation_id = aws_eip.nat-eip
+  allocation_id = aws_eip.nat-eip.id
   subnet_id = aws_subnet.publicsubnet[1].id
 
   tags = {
@@ -110,10 +115,4 @@ resource "aws_nat_gateway" "natgw" {
     Engineer    = var.engineer
     ProjectCode = var.project_code
   }
-}
-
-resource "aws_route" "nat_route" {
-  route_table_id = aws_route_table.private-rt.id
-  destination_cidr_block = "0.0.0.0/0"
-  nat_gateway_id = aws_nat_gateway.natgw.id
 }

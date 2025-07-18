@@ -1,0 +1,13 @@
+*.tfstate
+*.tfstate.*
+crash.log
+.terraform/
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
+*.pem
+
+backend_userdata.sh
+frontend_userdata.sh
+ec2-user@*
+
