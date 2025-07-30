@@ -5,18 +5,18 @@ variable "ami_id" {
 variable "instance_type-asg" {
   type = string
 }
-variable "project_name"{
-  type = string    
+variable "project_name" {
+  type = string
 }
-variable "asg_name"{
-  type = string    
+variable "asg_name" {
+  type = string
 }
-variable "engineer"{
-  type = string    
+variable "engineer" {
+  type = string
 }
 
-variable "project_code"{
-  type = string    
+variable "project_code" {
+  type = string
 }
 
 variable "security_group_ids" {

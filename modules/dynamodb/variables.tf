@@ -1,11 +1,11 @@
-variable "project_name"{
+variable "project_name" {
   type = string
 }
 
-variable "engineer"{
+variable "engineer" {
   type = string
 }
 
-variable "project_code"{
+variable "project_code" {
   type = string
 }

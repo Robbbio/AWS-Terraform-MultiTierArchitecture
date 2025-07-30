@@ -11,14 +11,14 @@ resource "aws_vpc" "vpc" {
 
 # Public Subnets
 resource "aws_subnet" "publicsubnet" {
-  count = length(var.public_subnet_cidrs)
-  vpc_id = aws_vpc.vpc.id
-  cidr_block = var.public_subnet_cidrs[count.index]
-  availability_zone = var.availability_zones[count.index]
+  count                   = length(var.public_subnet_cidrs)
+  vpc_id                  = aws_vpc.vpc.id
+  cidr_block              = var.public_subnet_cidrs[count.index]
+  availability_zone       = var.availability_zones[count.index]
   map_public_ip_on_launch = true
 
   tags = {
-    Name        = "${var.project_name}-publicsubnet${count.index+1}"
+    Name        = "${var.project_name}-publicsubnet${count.index + 1}"
     Engineer    = var.engineer
     ProjectCode = var.project_code
   }
@@ -26,13 +26,13 @@ resource "aws_subnet" "publicsubnet" {
 
 # Private Subnets
 resource "aws_subnet" "privatesubnet" {
-  count = length(var.private_subnet_cidrs)
-  vpc_id = aws_vpc.vpc.id
-  cidr_block = var.private_subnet_cidrs[count.index]
+  count             = length(var.private_subnet_cidrs)
+  vpc_id            = aws_vpc.vpc.id
+  cidr_block        = var.private_subnet_cidrs[count.index]
   availability_zone = var.availability_zones[count.index % length(var.availability_zones)]
 
   tags = {
-    Name        = "${var.project_name}-privatesubnet${count.index+1}"
+    Name        = "${var.project_name}-privatesubnet${count.index + 1}"
     Engineer    = var.engineer
     ProjectCode = var.project_code
   }
@@ -54,7 +54,7 @@ resource "aws_route_table" "public-rt" {
   vpc_id = aws_vpc.vpc.id
 
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block = var.default_route
     gateway_id = aws_internet_gateway.igw.id
   }
 
@@ -68,9 +68,9 @@ resource "aws_route_table" "public-rt" {
 # Private Route Table
 resource "aws_route_table" "private-rt" {
   vpc_id = aws_vpc.vpc.id
-  
+
   route {
-    cidr_block = "0.0.0.0/0"
+    cidr_block     = var.default_route
     nat_gateway_id = aws_nat_gateway.natgw.id
   }
 
@@ -108,7 +108,7 @@ resource "aws_eip" "nat-eip" {
 # NAT Gateway
 resource "aws_nat_gateway" "natgw" {
   allocation_id = aws_eip.nat-eip.id
-  subnet_id = aws_subnet.publicsubnet[1].id
+  subnet_id     = aws_subnet.publicsubnet[1].id
 
   tags = {
     Name        = "${var.project_name}-natgw"

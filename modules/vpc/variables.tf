@@ -1,5 +1,5 @@
 variable "cidr_block" {
-  type = string    
+  type = string
 }
 
 variable "public_subnet_cidrs" {
@@ -14,14 +14,18 @@ variable "availability_zones" {
   type = list(string)
 }
 
-variable "project_name"{
-  type = string    
+variable "default_route" {
+  type = string
 }
 
-variable "engineer"{
-  type = string    
+variable "project_name" {
+  type = string
 }
 
-variable "project_code"{
-  type = string    
+variable "engineer" {
+  type = string
+}
+
+variable "project_code" {
+  type = string
 }
