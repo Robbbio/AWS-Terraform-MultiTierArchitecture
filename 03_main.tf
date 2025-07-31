@@ -36,13 +36,13 @@ module "ec2" {
   keypair               = var.keypair
 }
 
-# ASG-FE
+# ASG-front
 module "asg-frontend" {
   source            = "./modules/asg"
   ami_id            = var.ami_id
   instance_type-asg = var.instance_type-asg
-  user_data-path = templatefile("frontend_userdata.sh", {
-    BACKEND_URL = module.backend_alb.dns_name
+  user_data-path    = templatefile("frontend_userdata.sh", {
+    BACKEND_URL     = module.backend_alb.dns_name
   })
   security_group_ids  = [module.sg.sg-public]
   subnet_ids          = [module.vpc.private_subnet_ids[0], module.vpc.private_subnet_ids[1]]
@@ -59,7 +59,7 @@ module "asg-frontend" {
   keypair             = var.keypair
 }
 
-# ASG-BE
+# ASG-back
 module "asg-backend" {
   source              = "./modules/asg"
   ami_id              = var.ami_id
@@ -81,7 +81,7 @@ module "asg-backend" {
 }
 
 
-# ALB-FE
+# ALB-front
 module "frontend_alb" {
   source             = "./modules/alb"
   internal           = false
@@ -94,7 +94,7 @@ module "frontend_alb" {
   project_code       = var.project_code
 }
 
-# ALB-BE
+# ALB-back
 module "backend_alb" {
   source   = "./modules/alb"
   internal = true

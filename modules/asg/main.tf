@@ -45,13 +45,13 @@ resource "aws_autoscaling_group" "asg" {
 resource "aws_cloudwatch_metric_alarm" "alarm-scale-out" {
   alarm_name          = "${var.asg_name}-scaleout"
   alarm_description   = "Scale out when CPU Util >= ${var.scale_out_threshold}%"
-  comparison_operator = "GreaterThanOrEqualToThreshold"
-  metric_name         = "CPUUtilization"
-  namespace           = "AWS/EC2"
+  comparison_operator = var.comparator-scaleout
+  metric_name         = var.metric-name
+  namespace           = var.cloudwatch-namespace
   threshold           = var.scale_out_threshold
-  statistic           = "Average"
-  period              = 60
-  evaluation_periods  = 1
+  statistic           = var.cloudwatch-statistic
+  period              = var.cloudwatch-period
+  evaluation_periods  = var.cloudwatch-evalperiod
   alarm_actions       = [aws_autoscaling_policy.policy-scale-out.arn]
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.asg.name
@@ -61,13 +61,13 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-out" {
 resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
   alarm_name          = "${var.asg_name}-scalein"
   alarm_description   = "Scale in when CPU Util <= ${var.scale_in_threshold}%"
-  comparison_operator = "LessThanOrEqualToThreshold"
-  metric_name         = "CPUUtilization"
-  namespace           = "AWS/EC2"
+  comparison_operator = var.comparator-scalein
+  metric_name         = var.metric-name
+  namespace           = var.cloudwatch-namespace
   threshold           = var.scale_in_threshold
-  statistic           = "Average"
-  period              = 60
-  evaluation_periods  = 1
+  statistic           = var.cloudwatch-statistic
+  period              = var.cloudwatch-period
+  evaluation_periods  = var.cloudwatch-evalperiod
   alarm_actions       = [aws_autoscaling_policy.policy-scale-in.arn]
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.asg.name
@@ -76,15 +76,17 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
 
 resource "aws_autoscaling_policy" "policy-scale-out" {
   name                   = "${var.project_name}-asgpol-out"
-  scaling_adjustment     = 1
-  adjustment_type        = "ChangeInCapacity"
+  scaling_adjustment     = var.adjustment-scaleout
+  adjustment_type        = var.adjustment-type
+  cooldown               = var.cooldown
   autoscaling_group_name = aws_autoscaling_group.asg.id
 }
 
 resource "aws_autoscaling_policy" "policy-scale-in" {
   name                   = "${var.project_name}-asgpol-in"
-  scaling_adjustment     = -1
-  adjustment_type        = "ChangeInCapacity"
+  scaling_adjustment     = var.adjustment-scalein
+  adjustment_type        = var.adjustment-type
+  cooldown               = var.cooldown
   autoscaling_group_name = aws_autoscaling_group.asg.id
 }
 
