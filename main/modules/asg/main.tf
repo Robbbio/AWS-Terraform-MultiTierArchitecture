@@ -8,7 +8,7 @@ resource "aws_launch_template" "ec2-template" {
   vpc_security_group_ids = var.security_group_ids
 
   tag_specifications {
-    resource_type = "instance"
+    resource_type = var.launchtemplate-type
     tags = {
       Name        = "${var.asg_name}"
       Engineer    = var.engineer
@@ -18,12 +18,14 @@ resource "aws_launch_template" "ec2-template" {
 }
 
 resource "aws_autoscaling_group" "asg" {
-  name                = "${var.asg_name}asg"
-  min_size            = var.min_size
-  max_size            = var.max_size
-  desired_capacity    = var.desired_capacity
-  target_group_arns   = var.target_group
-  vpc_zone_identifier = var.subnet_ids
+  name                      = "${var.asg_name}asg"
+  min_size                  = var.min_size
+  max_size                  = var.max_size
+  desired_capacity          = var.desired_capacity
+  target_group_arns         = var.target_group
+  vpc_zone_identifier       = var.subnet_ids
+  health_check_type         = var.health-check-type
+  health_check_grace_period = var.health-check-graceperiod
 
   launch_template {
     id      = aws_launch_template.ec2-template.id

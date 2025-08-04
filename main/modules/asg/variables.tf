@@ -46,6 +46,10 @@ variable "scale_in_threshold" {
 variable "keypair" {
   type = string
 }
+variable "launchtemplate-type" {
+  type = string
+  default = "instance"
+}
 variable "comparator-scaleout" {
   type    = string
   default = "GreaterThanOrEqualToThreshold"
@@ -63,6 +67,14 @@ variable "adjustment-scalein" {
   default = -1
 }
 variable "cooldown" {
+  type    = number
+  default = 60
+}
+variable "health-check-type" {
+  type    = string
+  default = "ELB"
+}
+variable "health-check-graceperiod" {
   type    = number
   default = 60
 }

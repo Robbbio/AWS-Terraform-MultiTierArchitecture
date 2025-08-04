@@ -1,7 +1,7 @@
 resource "aws_lb" "loadbalancer" {
   name               = "${var.alb_name}-lb"
   internal           = var.internal
-  load_balancer_type = "application"
+  load_balancer_type = var.lb-type
   security_groups    = var.security_group_ids
   subnets            = var.subnet_ids
 
@@ -14,8 +14,8 @@ resource "aws_lb" "loadbalancer" {
 
 resource "aws_lb_target_group" "target_group" {
   name     = "${var.alb_name}-tg"
-  port     = 80
-  protocol = "HTTP"
+  port     = var.port-http
+  protocol = var.protocol-http
   vpc_id   = var.vpc
 
   tags = {
@@ -27,11 +27,11 @@ resource "aws_lb_target_group" "target_group" {
 
 resource "aws_lb_listener" "loadbalancer-listener" {
   load_balancer_arn = aws_lb.loadbalancer.arn
-  port              = 80
-  protocol          = "HTTP"
+  port              = var.port-http
+  protocol          = var.protocol-http
 
   default_action {
-    type             = "forward"
+    type             = var.lb_listener-action_type
     target_group_arn = aws_lb_target_group.target_group.arn
   }
 

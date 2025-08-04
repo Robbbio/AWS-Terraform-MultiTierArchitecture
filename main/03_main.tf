@@ -96,32 +96,13 @@ module "frontend_alb" {
 
 # ALB-back
 module "backend_alb" {
-  source   = "./modules/alb"
-  internal = true
-  subnet_ids = [
-    module.vpc.private_subnet_ids[0],
-    module.vpc.private_subnet_ids[1]
-  ]
+  source             = "./modules/alb"
+  internal           = true
+  subnet_ids         = [module.vpc.private_subnet_ids[2], module.vpc.private_subnet_ids[3]]
   security_group_ids = [module.sg.sg-backend_alb]
   vpc                = module.vpc.vpc
   project_name       = var.project_name
   alb_name           = var.project_backend_name
   engineer           = var.engineer
   project_code       = var.project_code
-}
-
-# S3
-module "s3bucket" {
-  source       = "./modules/s3"
-  project_name = var.project_name
-  engineer     = var.engineer
-  project_code = var.project_code
-}
-
-# DB
-module "dynamodb" {
-  source       = "./modules/dynamodb"
-  project_name = var.project_name
-  engineer     = var.engineer
-  project_code = var.project_code
 }

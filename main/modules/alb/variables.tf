@@ -29,3 +29,22 @@ variable "subnet_ids" {
 variable "vpc" {
   type = string
 }
+
+variable "lb-type" {
+  type = string
+  default = "application"
+}
+variable "port-http" {
+  type = number
+  default = 80
+}
+
+variable "protocol-http" {
+  type = string
+  default = "HTTP"
+}
+
+variable "lb_listener-action_type" {
+  type = string
+  default = "forward"
+}
