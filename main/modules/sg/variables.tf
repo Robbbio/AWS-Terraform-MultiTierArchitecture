@@ -31,8 +31,8 @@ variable "protocol-tcp" {
   default = "tcp"
 }
 variable "protocol-all" {
-  type = number
-  default = -1
+  type = string
+  default = "-1"
 }
 
 variable "vpc" {}

@@ -28,8 +28,8 @@ resource "aws_security_group" "sg-frontend_alb" {
   vpc_id = var.vpc
 
   ingress {
-    from_port   = var.port-ssh
-    to_port     = var.port-ssh
+    from_port   = var.port-http
+    to_port     = var.port-http
     protocol    = var.protocol-tcp
     cidr_blocks = [var.default_route]
   }
