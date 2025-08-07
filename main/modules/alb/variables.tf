@@ -48,3 +48,8 @@ variable "lb_listener-action_type" {
   type = string
   default = "forward"
 }
+
+variable "dereg-delay" {
+  type = number
+  default = 30
+}

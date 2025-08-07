@@ -17,6 +17,7 @@ resource "aws_lb_target_group" "target_group" {
   port     = var.port-http
   protocol = var.protocol-http
   vpc_id   = var.vpc
+  deregistration_delay = var.dereg-delay
 
   tags = {
     Name        = "${var.project_name}-lb-targetgroup"

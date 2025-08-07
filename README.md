@@ -18,6 +18,14 @@ terraform apply
 
 scp -i Alcaide-FinalProject.pem Alcaide-FinalProject.pem ec2-user@<bastion-ip>:~                    #Keypair to Bastion (Allow SSH from Bastion to Private Instances)
 ssh to Bastion
+chmod 400 "Alcaide-FinalProject.pem"
 ssh to private instance
+
 yes > /dev/null &                                                                                   #CPU load
+sudo yum install stress
+stress --cpu 8 --timeout 900
+
 aws autoscaling set-instance-health --instance-id "i-instanceid" --health-status "Unhealthy"        #Unhealthy Instance
+
+sudo lsof -i:80                                                                                     #Unhealthy Instance
+sudo kill -9 <pid>

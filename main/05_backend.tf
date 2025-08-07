@@ -4,7 +4,6 @@ terraform {
     key            = "terraform.tfstate"
     region         = "ap-southeast-1"
     dynamodb_table = "Alcaide-FinalProject-DynamoDB"
-    use_lockfile   = true
     encrypt        = true
   }
 }

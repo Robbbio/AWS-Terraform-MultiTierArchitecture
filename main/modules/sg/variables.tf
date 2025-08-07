@@ -13,7 +13,6 @@ variable "project_code" {
 variable "default_route" {
   type = string
 }
-
 variable "port-ssh" {
   type = number
   default = 22

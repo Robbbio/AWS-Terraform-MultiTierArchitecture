@@ -31,6 +31,11 @@ resource "aws_autoscaling_group" "asg" {
     id      = aws_launch_template.ec2-template.id
     version = "$Latest"
   }
+  lifecycle {
+    ignore_changes = [ 
+      desired_capacity
+     ]
+  }
 
   tag {
     key                 = "Engineer"
@@ -58,6 +63,11 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-out" {
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.asg.name
   }
+  tags = {
+    Name        = "${var.project_name}-scaleout"
+    Engineer    = var.engineer
+    ProjectCode = var.project_code
+  } 
 }
 
 resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
@@ -74,6 +84,11 @@ resource "aws_cloudwatch_metric_alarm" "alarm-scale-in" {
   dimensions = {
     AutoScalingGroupName = aws_autoscaling_group.asg.name
   }
+  tags = {
+    Name        = "${var.project_name}-scalein"
+    Engineer    = var.engineer
+    ProjectCode = var.project_code
+  } 
 }
 
 resource "aws_autoscaling_policy" "policy-scale-out" {

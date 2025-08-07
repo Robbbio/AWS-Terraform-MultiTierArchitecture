@@ -25,10 +25,6 @@ variable "availability_zones" {
   type = list(string)
 }
 
-variable "ami_id" {
-  type = string
-}
-
 variable "instance_type-bastion" {
   type = string
 }

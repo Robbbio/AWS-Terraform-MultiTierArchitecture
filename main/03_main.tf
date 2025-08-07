@@ -31,7 +31,7 @@ module "ec2" {
   public_subnet_ids     = module.vpc.public_subnet_ids
   private_subnet_ids    = module.vpc.public_subnet_ids
   sg_bastion            = module.sg.sg-bastion
-  ami_id                = var.ami_id
+  ami_id                = data.aws_ami.latest.id
   instance_type-bastion = var.instance_type-bastion
   keypair               = var.keypair
 }
@@ -39,7 +39,7 @@ module "ec2" {
 # ASG-front
 module "asg-frontend" {
   source            = "./modules/asg"
-  ami_id            = var.ami_id
+  ami_id            = data.aws_ami.latest.id
   instance_type-asg = var.instance_type-asg
   user_data-path    = templatefile("frontend_userdata.sh", {
     BACKEND_URL     = module.backend_alb.dns_name
@@ -62,7 +62,7 @@ module "asg-frontend" {
 # ASG-back
 module "asg-backend" {
   source              = "./modules/asg"
-  ami_id              = var.ami_id
+  ami_id              = data.aws_ami.latest.id
   instance_type-asg   = var.instance_type-asg
   user_data-path      = file("${path.module}/backend_userdata.sh")
   security_group_ids  = [module.sg.sg-private]
