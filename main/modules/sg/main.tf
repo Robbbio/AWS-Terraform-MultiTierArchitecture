@@ -4,15 +4,15 @@ resource "aws_security_group" "sg-bastion" {
   vpc_id      = var.vpc
 
   ingress {
-    from_port   = var.port-ssh
-    to_port     = var.port-ssh
-    protocol    = var.protocol-tcp
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
     cidr_blocks = [var.default_route]
   }
   egress {
-    from_port   = var.port-all
-    to_port     = var.port-all
-    protocol    = var.protocol-all
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = [var.default_route]
   }
 
@@ -25,19 +25,20 @@ resource "aws_security_group" "sg-bastion" {
 
 resource "aws_security_group" "sg-frontend_alb" {
   name   = "frontend_alb"
+  description = "Allow traffic from internet"
   vpc_id = var.vpc
 
   ingress {
-    from_port   = var.port-http
-    to_port     = var.port-http
-    protocol    = var.protocol-tcp
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
     cidr_blocks = [var.default_route]
   }
 
   egress {
-    from_port   = var.port-all
-    to_port     = var.port-all
-    protocol    = var.protocol-all
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = [var.default_route]
   }
 
@@ -50,19 +51,20 @@ resource "aws_security_group" "sg-frontend_alb" {
 
 resource "aws_security_group" "sg-backend_alb" {
   name   = "backend_alb"
+  description = "Allow traffic from frontend ALB"
   vpc_id = var.vpc
 
   ingress {
-    from_port       = var.port-http
-    to_port         = var.port-http
-    protocol        = var.protocol-tcp
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-public.id]
   }
 
   egress {
-    from_port   = var.port-all
-    to_port     = var.port-all
-    protocol    = var.protocol-all
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = [var.default_route]
   }
 
@@ -75,26 +77,27 @@ resource "aws_security_group" "sg-backend_alb" {
 
 resource "aws_security_group" "sg-public" {
   name   = "public"
+  description = "Allow SSH from bastion, traffic from frontend ALB"
   vpc_id = var.vpc
 
   ingress {
-    from_port       = var.port-ssh
-    to_port         = var.port-ssh
-    protocol        = var.protocol-tcp
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-bastion.id]
   }
 
   ingress {
-    from_port       = var.port-http
-    to_port         = var.port-http
-    protocol        = var.protocol-tcp
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-frontend_alb.id]
   }
 
   egress {
-    from_port   = var.port-all
-    to_port     = var.port-all
-    protocol    = var.protocol-all
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = [var.default_route]
   }
 
@@ -107,27 +110,28 @@ resource "aws_security_group" "sg-public" {
 
 resource "aws_security_group" "sg-private" {
   name   = "private"
+  description = "Allow SSH from bastion, traffic from backend ALB"
   vpc_id = var.vpc
 
   ingress {
-    from_port       = var.port-ssh
-    to_port         = var.port-ssh
-    protocol        = var.protocol-tcp
+    from_port       = 22
+    to_port         = 22
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-bastion.id]
   }
 
   ingress {
-    from_port       = var.port-http
-    to_port         = var.port-http
-    protocol        = var.protocol-tcp
+    from_port       = 80
+    to_port         = 80
+    protocol        = "tcp"
     security_groups = [aws_security_group.sg-backend_alb.id]
 
   }
 
   egress {
-    from_port   = var.port-all
-    to_port     = var.port-all
-    protocol    = var.protocol-all
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = [var.default_route]
   }
 
